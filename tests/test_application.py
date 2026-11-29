@@ -1,11 +1,10 @@
 from unittest.mock import AsyncMock
 
+import pytest
 from aiogram import Dispatcher, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.fsm.storage.memory import MemoryStorage
-
-import pytest
 
 from lazygram import LazyGram, LazyGramConfig
 
