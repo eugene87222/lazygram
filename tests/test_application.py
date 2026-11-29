@@ -72,9 +72,7 @@ async def test_run_forwards_polling_options():
     app.dispatcher.start_polling = mocked
     try:
         await app.run(polling_timeout=15, handle_signals=False)
-        mocked.assert_awaited_once_with(
-            app.bot, polling_timeout=15, handle_signals=False
-        )
+        mocked.assert_awaited_once_with(app.bot, polling_timeout=15, handle_signals=False)
     finally:
         await app.close()
 

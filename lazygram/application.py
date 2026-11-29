@@ -34,9 +34,7 @@ class LazyGram:
             default=self.config.default_bot_properties,
             session=session,
         )
-        self.dispatcher = (
-            dispatcher if dispatcher is not None else Dispatcher(storage=storage)
-        )
+        self.dispatcher = dispatcher if dispatcher is not None else Dispatcher(storage=storage)
 
     def include_router(self, router: Router) -> Self:
         """Attach one feature router to the application."""
