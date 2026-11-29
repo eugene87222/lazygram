@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lazygram"
+version = "1.0.0"
+description = "A lightweight convenience layer around aiogram."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiogram==3.6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["lazygram*"]

@@ -1,2 +1,4 @@
-python3 setup.py sdist bdist_wheel
-python3 -m pip install .
+#!/usr/bin/env bash
+set -euo pipefail
+
+uv sync

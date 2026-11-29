@@ -1,48 +1,27 @@
 # lazygram
 
-A wrapper of aiogram because I am lazy.
+A small convenience layer around aiogram. The current 1.x API uses an inheritance-based
+bot class; the composition-based 2.x API is being developed separately.
 
 ## Requirements
 
-Python 3.10+
+- Python 3.12
+- uv
 
-## Installation
-
-```bash
-git clone https://github.com/eugene87222/lazygram.git
-cd lazygram
-./setup.sh
-```
-
-### To Upgrade
+## Development
 
 ```bash
-cd lazygram
-git pull
-./setup.sh
+uv sync
+uv run python -c "from lazygram import LazyGram; print(LazyGram)"
 ```
 
-## Usage
+Build distributions with:
 
-```python
-from aiogram.filters import Command
-import asyncio
-from lazygram import LazyGram
-
-
-class MyBot(LazyGram):
-    def __init__(self, token):
-        super().__init__(token)
-
-    async def welcome(self, message: Message):
-        await message.answer('Hi!')
-
-    def register_handler(self):
-        self.router.message.register(self.welcome, Command('start'))
-
-
-if __name__ == '__main__':
-    bot = MyBot('<bot token>')
-    asyncio.run(bot.run())
-
+```bash
+uv build
 ```
+
+## API direction
+
+The current release remains compatible with the existing 1.x bot projects. The next major
+release will introduce a composition-based application API and a migration guide.
