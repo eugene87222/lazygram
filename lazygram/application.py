@@ -1,6 +1,7 @@
 from typing import Any, Self
 
 from aiogram import Bot, Dispatcher, Router
+from aiogram.client.session.base import BaseSession
 from aiogram.fsm.storage.base import BaseStorage
 
 from .config import LazyGramConfig
@@ -19,6 +20,7 @@ class LazyGram:
         *,
         config: LazyGramConfig | None = None,
         storage: BaseStorage | None = None,
+        session: BaseSession | None = None,
         dispatcher: Dispatcher | None = None,
     ) -> None:
         if dispatcher is not None and storage is not None:
@@ -33,6 +35,7 @@ class LazyGram:
         self.bot = Bot(
             token=token,
             default=self.config.default_bot_properties,
+            session=session,
         )
         self.dispatcher = dispatcher or Dispatcher(storage=storage)
 

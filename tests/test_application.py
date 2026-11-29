@@ -1,3 +1,5 @@
+from unittest.mock import AsyncMock
+
 import pytest
 
 from aiogram import Dispatcher, Router
@@ -63,7 +65,7 @@ async def test_custom_storage_is_passed_to_dispatcher() -> None:
     storage = MemoryStorage()
     app = LazyGram(BOT_TOKEN, storage=storage)
     try:
-        assert app.dispatcher.storage is storage
+        assert app.dispatcher.fsm.storage is storage
     finally:
         await app.close()
         await storage.close()
@@ -78,3 +80,30 @@ def test_dispatcher_and_storage_cannot_be_passed_together() -> None:
 def test_empty_token_is_rejected() -> None:
     with pytest.raises(ValueError, match="non-empty Telegram bot token"):
         LazyGram(" ")
+
+
+
+@pytest.mark.asyncio
+async def test_run_forwards_polling_options() -> None:
+    app = LazyGram(BOT_TOKEN)
+    start_polling = AsyncMock()
+    app.dispatcher.start_polling = start_polling
+    try:
+        await app.run(polling_timeout=15, handle_signals=False)
+        start_polling.assert_awaited_once_with(
+            app.bot,
+            polling_timeout=15,
+            handle_signals=False,
+        )
+    finally:
+        await app.close()
+
+
+@pytest.mark.asyncio
+async def test_existing_dispatcher_can_be_injected() -> None:
+    dispatcher = Dispatcher()
+    app = LazyGram(BOT_TOKEN, dispatcher=dispatcher)
+    try:
+        assert app.dispatcher is dispatcher
+    finally:
+        await app.close()

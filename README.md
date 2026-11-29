@@ -14,21 +14,26 @@ aiogram code.
 
 ## Installation
 
-For a project managed by uv:
-
-```bash
-uv add lazygram
-```
-
-Until the v2 release is published, install from the v2 development branch:
+Until v2 is published, add the Git source to your project's `pyproject.toml`:
 
 ```toml
 [project]
-dependencies = ["lazygram"]
+dependencies = [
+    "lazygram",
+]
 
 [tool.uv.sources]
 lazygram = { git = "https://github.com/eugene87222/lazygram.git", branch = "feat/lazygram-v2-composition" }
 ```
+
+Then resolve and install it with:
+
+```bash
+uv lock
+uv sync
+```
+
+After a stable v2 release is published to PyPI, the Git source override can be removed.
 
 ## Quick start
 
@@ -99,12 +104,21 @@ config = LazyGramConfig(
 app = LazyGram(token=token, config=config)
 ```
 
-Pass an aiogram storage implementation when the bot needs explicit FSM storage:
+Pass an aiogram storage implementation when the bot needs explicit FSM storage. An optional custom aiogram HTTP session can also be injected with the `session` argument:
 
 ```python
 from aiogram.fsm.storage.redis import RedisStorage
 
 app = LazyGram(token=token, storage=RedisStorage.from_url(redis_url))
+```
+
+For example, pass a custom `AiohttpSession` when you need to configure the HTTP client:
+
+```python
+from aiogram.client.session.aiohttp import AiohttpSession
+
+session = AiohttpSession(timeout=30)
+app = LazyGram(token=token, session=session)
 ```
 
 For advanced aiogram setup, construct a `Dispatcher` yourself and pass it to
